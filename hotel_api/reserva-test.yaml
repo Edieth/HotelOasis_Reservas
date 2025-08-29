@@ -1,0 +1,22 @@
+config:
+  target: "http://localhost:3000"
+  phases:
+    - duration: 60        # Ejecutar por 60 segundos
+      arrivalRate: 5      # 5 usuarios por segundo
+
+scenarios:
+  - name: Crear reserva de habitación
+    flow:
+      - post:
+          url: "/reservas"
+          json:
+            id_habitacion: 1
+            nombre_cliente: "Cliente Test"
+            cedula: "123456789"
+            telefono: "88889999"
+            correo: "test@correo.com"
+            cantidad_personas: 2
+            fecha_entrada: "2025-09-01"
+            fecha_salida: "2025-09-05"
+            deposito: 20000
+            comentario: "Reserva de prueba"
